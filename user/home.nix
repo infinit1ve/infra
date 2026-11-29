@@ -85,6 +85,7 @@ in {
         k = "kubectl";
         ha = "helmfile apply";
         hs = "helmfile sync";
+        nd = "nix develop -c zsh";
       };
       autosuggestion = {
         enable = true;

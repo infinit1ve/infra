@@ -20,10 +20,7 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    homebrew = {
-      url = "github:zhaofengli/nix-homebrew";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    homebrew.url = "github:zhaofengli/nix-homebrew";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -41,6 +38,8 @@
     mkSystem = import ./lib/mksystem.nix {
       inherit inputs;
     };
+
+    flakeTemplates = import ./templates/templates.nix;
 
     in
     {
@@ -60,6 +59,8 @@
         system = "aarch64-darwin";
         darwin = true;
       };
+
+      templates = flakeTemplates;
     }
     //
     flake-utils.lib.eachDefaultSystem (system:
