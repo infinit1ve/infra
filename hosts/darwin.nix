@@ -61,7 +61,7 @@
             app = "/Applications/Nix Apps/Zed.app";
           }
           {
-            app = "/System/Applications/Utilities/Terminal.app";
+            app = "/Applications/Ghostty.app";
           }
         ];
       };
@@ -119,6 +119,7 @@
       "alt-tab"
       "darkmodebuddy"
       "figma"
+      "ghostty"
       "hyperkey"
       "linearmouse"
       "telegram-desktop"

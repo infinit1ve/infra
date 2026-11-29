@@ -35,6 +35,7 @@ in {
     fortune
     cowsay
     lolcat
+    nerd-fonts.jetbrains-mono
   ];
 
   home.file = {
@@ -52,6 +53,26 @@ in {
     # Let Home Manager install and manage itself.
     home-manager.enable = true;
 
+    ghostty = {
+      enable = true;
+      package = if darwin then null else pkgs.ghostty;
+      enableZshIntegration = true;
+      settings = {
+        font-size = 16;
+        font-family = "JetBrainsMono Nerd Font Mono";
+        theme = "hazyland";
+        background-opacity = 0.85;
+        background-blur = if darwin then "macos-glass-regular" else true;
+        window-padding-x = 16;
+        window-padding-y = 16;
+        macos-titlebar-style = "hidden";
+      };
+    };
+
+    aerospace = {
+      enable = darwin;
+    };
+
     starship = {
       enable = true;
       enableZshIntegration = true;
@@ -65,8 +86,17 @@ in {
         ha = "helmfile apply";
         hs = "helmfile sync";
       };
+      autosuggestion = {
+        enable = true;
+        strategy = [
+          "completion"
+        ];
+      };
+      enableCompletion = true;
+      syntaxHighlighting.enable = true;
       initContent = ''
         export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
+        zmodload zsh/zpty
       '';
     };
 
