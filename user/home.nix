@@ -71,6 +71,8 @@ in {
 
     aerospace = {
       enable = darwin;
+      launchd.enable = true;
+      settings = lib.importTOML ./dotfiles/aerospace.toml;
     };
 
     starship = {
@@ -90,6 +92,7 @@ in {
       autosuggestion = {
         enable = true;
         strategy = [
+          "history"
           "completion"
         ];
       };
