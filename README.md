@@ -16,7 +16,12 @@ To get started with mac you will of course need the nix package manager you can 
 
 Once installed, copy this repo wherever you find appropriate and go through the files to replace the mentions of `infinitive` to a username you'd like to use, as well as any other configs you want to change.
 
-After doing that run the following command to switch to a new nix generation. Keep in mind that **this repo contains my settings and apps and your system may get changed in a way you don't prefer**
+Now you need to install `nix-darwin` and apply the config for the first time. Keep in mind that **this repo contains my settings and apps and your system may get changed in a way you don't prefer**
+```
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#air
+```
+
+From this point onward, you can use `darwin-rebuild` directly to rebuild into new generations
 
 ```
 sudo darwin-rebuild switch --flake .#air
