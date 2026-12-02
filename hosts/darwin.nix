@@ -107,6 +107,18 @@
     };
   };
 
+  nix.gc = {
+    automatic = true;
+    interval = [
+      {
+        Hour = 0;
+        Minute = 0;
+        Weekday = 6;
+      }
+    ];
+    options = "--delete-older-than 7d";
+  };
+
   homebrew = {
     enable = true;
     user = "infinitive";

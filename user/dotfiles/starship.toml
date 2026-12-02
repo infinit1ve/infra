@@ -187,6 +187,7 @@ symbol = "netns "
 symbol = "nim "
 
 [nix_shell]
+format = 'via [$symbol$state]($style) '
 symbol = "nix "
 
 [ocaml]
