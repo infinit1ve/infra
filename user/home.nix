@@ -45,6 +45,12 @@ in {
     };
   };
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
+  };
+
   home.sessionVariables = {
     # EDITOR = "emacs";
   };
@@ -101,7 +107,15 @@ in {
       initContent = ''
         export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
         zmodload zsh/zpty
+        eval "$(direnv hook zsh)"
       '';
+    };
+
+    direnv = {
+      enable = true;
+      silent = true;
+      enableZshIntegration = true;
+      nix-direnv.enable = true;
     };
 
     zed-editor = {

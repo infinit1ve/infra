@@ -14,6 +14,8 @@
       devShells.default = pkgs.mkShell {
         packages = with pkgs; [
           # Your dev packages here
+          # Make sure to add the flake to your direnv with
+          # echo "use flake" >> .envrc && direnv allow
         ];
       };
     }
