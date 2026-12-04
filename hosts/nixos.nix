@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ../hardware/vivobook/hardware-configuration.nix
+      ./base.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
