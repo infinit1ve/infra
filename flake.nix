@@ -60,6 +60,10 @@
         darwin = true;
       };
 
+      nixosConfigurations = mkSystem "air" {
+        system = "x86_64-linux";
+      };
+
       templates = flakeTemplates;
     }
     //
