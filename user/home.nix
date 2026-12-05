@@ -43,6 +43,34 @@ in {
       enable = darwin;
       source = ./dotfiles/linearmouse.json;
     };
+    ".config/hypr/hyprland.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/hyprland.lua;
+    };
+    ".config/hypr/animations.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/animations.lua;
+    };
+    ".config/hypr/input.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/input.lua;
+    };
+    ".config/hypr/keybinds.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/keybinds.lua;
+    };
+    ".config/hypr/look.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/look.lua;
+    };
+    ".config/hypr/vars.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/vars.lua;
+    };
+    ".config/hypr/windows.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/windows.lua;
+    };
   };
 
   nix.gc = {
@@ -157,6 +185,12 @@ in {
           ControlPersist = "10m";
         };
       };
+    };
+
+    gh.enable = true;
+
+    rofi = {
+      enable = !darwin;
     };
   };
 }

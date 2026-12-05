@@ -4,6 +4,7 @@
     beeper
     bitwarden-desktop
     discord
+    discordo
     firefox
     tailscale
     zed-editor
