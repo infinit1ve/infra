@@ -45,9 +45,18 @@
     {
       # Install the server nodes using nixos-anywhere
       # nixos-anywhere --flake .#<nodename> --generate-hardware-config nixos-generate-config ./hardware/<nodename>/hardware-configuration.nix --build-on remote <hostname>
-      nixosConfigurations = mkSystem nodes {
-        system = "x86_64-linux";
-      };
+
+      nixosConfigurations =
+        nixpkgs.lib.genAttrs nodes (name:
+          mkSystem name {
+            system = "x86_64-linux";
+          }
+        ) //
+        {
+          air = mkSystem "air" {
+            system = "x86_64-linux";
+          };
+        };
 
       # Colmena hive configuration to manage the servers after install
       colmenaHive = mkSystem nodes {

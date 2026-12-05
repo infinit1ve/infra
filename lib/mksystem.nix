@@ -41,12 +41,6 @@ if !nodeBootstrap then
 systemFunc {
   inherit system;
   modules = [
-    {
-      nixpkgs = {
-        config.allowUnfree = true;
-      };
-    }
-  ] ++ [
     machineConf
     home-manager.home-manager {
       home-manager.useGlobalPkgs = true;
