@@ -21,3 +21,9 @@ releases:
     chart: bedag/raw
     values:
       - ./pocketid-db.yaml
+  - name: s3-store
+    installed: true
+    namespace: pocketid
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl

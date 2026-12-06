@@ -30,3 +30,9 @@ releases:
       - ./secrets.yaml
     values:
       - ./vaultwarden-secret.yaml
+  - name: s3-store
+    installed: true
+    namespace: vaultwarden
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl

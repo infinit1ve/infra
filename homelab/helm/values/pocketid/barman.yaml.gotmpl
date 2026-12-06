@@ -1,0 +1,26 @@
+resources:
+- apiVersion: barmancloud.cnpg.io/v1
+  kind: ObjectStore
+  metadata:
+    name: s3-store
+  spec:
+    configuration:
+      destinationPath: s3://cnpg/pocketid
+      endpointURL: {{ .Values.services.k3s.s3.endpoint | quote }}
+      s3Credentials:
+        accessKeyId:
+          name: object-store
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: object-store
+          key: ACCESS_SECRET_KEY
+      wal:
+        compression: gzip
+- apiVersion: v1
+  kind: Secret
+  type: Opaque
+  metadata:
+    name: object-store
+  stringData:
+    ACCESS_KEY_ID: {{ .Values.services.k3s.s3.id | quote }}
+    ACCESS_SECRET_KEY: {{ .Values.services.k3s.s3.key | quote }}

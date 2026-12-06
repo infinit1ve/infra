@@ -21,3 +21,9 @@ releases:
     chart: bedag/raw
     values:
       - ./sure-db.yaml
+  - name: s3-store
+    installed: true
+    namespace: sure-finance
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl

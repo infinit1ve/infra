@@ -22,3 +22,9 @@ releases:
     chart: bedag/raw
     values:
       - ./forgejo-db.yaml
+  - name: s3-store
+    installed: true
+    namespace: forgejo
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl

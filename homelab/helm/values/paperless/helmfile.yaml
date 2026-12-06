@@ -22,3 +22,9 @@ releases:
     chart: bedag/raw
     values:
       - ./paperless-db.yaml
+  - name: s3-store
+    installed: true
+    namespace: paperless
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl
