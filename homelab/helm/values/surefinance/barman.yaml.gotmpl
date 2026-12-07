@@ -4,6 +4,7 @@ resources:
   metadata:
     name: s3-store
   spec:
+    retentionPolicy: "14d"
     configuration:
       destinationPath: s3://cnpg/surefinance
       endpointURL: {{ .Values.services.k3s.s3.endpoint | quote }}
