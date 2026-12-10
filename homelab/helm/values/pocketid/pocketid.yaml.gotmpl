@@ -29,6 +29,8 @@ controllers:
           SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
           SMTP_TLS: {{ .Values.services.email.tls | quote }}
           EMAIL_VERIFICATION_ENABLED: true
+          EMAIL_LOGIN_NOTIFICATION_ENABLED: true
+
         probes:
           liveness:
             enabled: true

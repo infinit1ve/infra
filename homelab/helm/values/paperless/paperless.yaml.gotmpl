@@ -41,7 +41,7 @@ controllers:
               secretKeyRef:
                 name: paperless-db-app
                 key: password
-          PAPERLESS_SECRET_KEY: {{ .Values.services.k3s.paperless | quote }}
+          PAPERLESS_SECRET_KEY: {{ .Values.services.k3s.paperless.key | quote }}
           PAPERLESS_TIME_ZONE: Europe/Berlin
           PAPERLESS_OCR_LANGUAGES: eng deu ukr
           PAPERLESS_URL: "https://paperless.{{ .Values.domain }}"
@@ -50,6 +50,12 @@ controllers:
           PAPERLESS_TIKA_ENDPOINT: http://localhost:9998
           PAPERLESS_DATA_DIR: /pdata
           PAPERLESS_MEDIA_ROOT: /media
+          PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
+          PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"SCOPE":["openid","profile","email", "groups"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"pocket-id","name":"Pocket ID","client_id": {{ .Values.services.k3s.paperless.oidc.id | quote }},"secret":{{ .Values.services.k3s.paperless.oidc.secret | quote }},"settings":{"server_url":"https://auth.{{ .Values.domain }}"}}]}}'
+          PAPERLESS_SOCIAL_AUTO_SIGNUP: true
+          PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: paperless_admin
+          PAPERLESS_DISABLE_REGULAR_LOGIN: true
+          PAPERLESS_REDIRECT_LOGIN_TO_SSO: true
         probes:
           liveness:
             enabled: true
