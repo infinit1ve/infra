@@ -2,7 +2,11 @@
 
 controllers:
   main:
-    strategy: Recreate
+    strategy: RollingUpdate
+    replicas: 2
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
     containers:
       main:
         image:
@@ -22,15 +26,15 @@ controllers:
           UI_CONFIG_DISABLED: true
           ALLOW_USER_SIGNUPS: withToken
           ANALYTICS_DISABLED: true
+          SMTP_ENABLED: true
           SMTP_HOST: {{ .Values.services.email.host | quote }}
           SMTP_PORT: {{ .Values.services.email.port | quote }}
           SMTP_FROM: "auth@{{ .Values.services.email.domain }}"
           SMTP_USER: {{ .Values.services.email.user | quote }}
           SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
           SMTP_TLS: {{ .Values.services.email.tls | quote }}
-          EMAIL_VERIFICATION_ENABLED: true
-          EMAIL_LOGIN_NOTIFICATION_ENABLED: true
-
+          EMAIL_VERIFICATION: required
+          HA_ENABLED: true
         probes:
           liveness:
             enabled: true
@@ -40,20 +44,18 @@ controllers:
               periodSeconds: 30
               timeoutSeconds: 5
               failureThreshold: 5
-              exec:
-                command:
-                  - /app/pocket-id
-                  - healthcheck
+              httpGet:
+                path: /livez
+                port: 1411
           readiness:
             enabled: true
             custom: true
             spec:
               initialDelaySeconds: 10
               timeoutSeconds: 5
-              exec:
-                command:
-                  - /app/pocket-id
-                  - healthcheck
+              httpGet:
+                path: /healthz
+                port: 1411
 
 service:
   main:
@@ -73,3 +75,7 @@ ingress:
             service:
               identifier: main
               port: http
+
+persistence:
+  ephemeral:
+    type: emptyDir
