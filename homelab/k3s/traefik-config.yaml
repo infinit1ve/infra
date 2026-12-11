@@ -10,6 +10,7 @@ spec:
         kube-vip.io/loadbalancerIP: "10.12.3.200"
       spec:
         loadBalancerIP: "10.12.3.200"
+        externalTrafficPolicy: Local
     tlsStore:
       default:
         defaultCertificate:
