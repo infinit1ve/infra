@@ -35,6 +35,7 @@ controllers:
           SMTP_TLS: {{ .Values.services.email.tls | quote }}
           EMAIL_VERIFICATION: required
           HA_ENABLED: true
+          ENABLED_FEATURES: '[ "customClaims" ]'
         probes:
           liveness:
             enabled: true

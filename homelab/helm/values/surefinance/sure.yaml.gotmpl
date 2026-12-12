@@ -10,7 +10,7 @@ controllers:
           tag: 0.7.7-alpha.9
           digest: sha256:6fcac5bd781ffcbeaa0dfd6cac6d9e3cf0fd75205ca968d14a3eaa33f4284b9a
         env:
-          SECRET_KEY_BASE: {{ .Values.services.k3s.sure | quote }}
+          SECRET_KEY_BASE: {{ .Values.services.k3s.sure.key | quote }}
           DB_HOST:
             secretKeyRef:
               name: "sure-db-app"
@@ -40,6 +40,14 @@ controllers:
           APP_DOMAIN: sure.{{ .Values.domain }}
           REDIS_URL: redis://localhost:6379/1
           SELF_HOSTED: "true"
+          OIDC_ISSUER: https://auth.{{ .Values.domain }}
+          OIDC_CLIENT_ID: {{ .Values.services.k3s.sure.oidc.id | quote }}
+          OIDC_CLIENT_SECRET: {{ .Values.services.k3s.sure.oidc.secret | quote }}
+          OIDC_REDIRECT_URI: https://sure.{{ .Values.domain }}/auth/openid_connect/callback
+          OIDC_BUTTON_LABEL: "Sign in with PocketID"
+          AUTH_JIT_MODE: create_and_link
+          AUTH_LOCAL_LOGIN_ENABLED: false
+          AUTH_LOCAL_ADMIN_OVERRIDE_ENABLED: false
         probes:
           liveness:
             enabled: true
@@ -69,7 +77,7 @@ controllers:
           - "exec"
           - "sidekiq"
         env:
-          SECRET_KEY_BASE: {{ .Values.services.k3s.sure | quote }}
+          SECRET_KEY_BASE: {{ .Values.services.k3s.sure.key | quote }}
           DB_HOST:
             secretKeyRef:
               name: "sure-db-app"
