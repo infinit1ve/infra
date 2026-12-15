@@ -19,7 +19,7 @@ releases:
   - name: longhorn
     namespace: longhorn-system
     chart: longhorn/longhorn
-    version: 1.13.0
+    version: 1.13.1
     values:
       - ./values/longhorn/longhorn.yaml.gotmpl
   - name: backupjobs
