@@ -7,9 +7,9 @@ spec:
   valuesContent: |-
     service:
       annotations:
-        kube-vip.io/loadbalancerIP: "10.12.3.200"
+        kube-vip.io/loadbalancerIP: "10.12.3.201"
       spec:
-        loadBalancerIP: "10.12.3.200"
+        loadBalancerIP: "10.12.3.201"
         externalTrafficPolicy: Local
     tlsStore:
       default:
