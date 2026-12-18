@@ -8,7 +8,7 @@
 # sops updatekeys secrets/secrets.yaml && sops updatekeys homelab/helm/values/vaultwarden/secrets.yaml
 keys:
   - &primary age19srrknrehu57y76vfsy067t5x7chjnk67xmw7h6jsesxupaj7gasxtv2t5
-  - &mirax-nix age1254fh4urg28yvefw7w28mz0wndzw7afehvmvaqrfnfkwnzt5hagsa8ts6x
+  - &mirax-nix age1mftc4fj0h4cfkg64d0u8fk35r2un8vpyv97gylqs3n89snkgkgws8cuk96
   - &nolax-nix age1a3nw6ysr7ylq95qjlgllgqzgql5zk32dhwaghzceeekvpymm4v0sxu80el
   - &sonax-nix age1kj8fgz8yjzszxrucf3t2erwg2jvwzrfktuvrpu3fc9qwgcrnyptsmjztqv
 creation_rules:
