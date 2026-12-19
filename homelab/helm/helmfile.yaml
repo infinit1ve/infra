@@ -31,7 +31,7 @@ releases:
     installed: false # Turn on prometheus monitoring on/off
     namespace: prometheus
     chart: prometheus-community/kube-prometheus-stack
-    version: 96.9.0
+    version: 96.9.1
     values:
       - ./values/kube-prometheus.yaml.gotmpl
   - name: my-descheduler
