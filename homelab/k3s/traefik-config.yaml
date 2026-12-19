@@ -15,3 +15,10 @@ spec:
       default:
         defaultCertificate:
           secretName: traefik-certificate-secret
+    metrics:
+      addInternals: true
+      prometheus:
+        service:
+          enabled: true
+        serviceMonitor:
+          enabled: true

@@ -28,7 +28,7 @@ releases:
     values:
       - ./values/longhorn/backupjobs.yaml
   - name: kube-prometheus-stack
-    installed: false
+    installed: false # Turn on prometheus monitoring on/off
     namespace: prometheus
     chart: prometheus-community/kube-prometheus-stack
     version: 96.8.2
