@@ -38,6 +38,8 @@ releases:
     namespace: descheduler
     chart: descheduler/descheduler
     version: 0.37.0
+    values:
+      - ./values/descheduler.yaml
   - name: searxng
     namespace: searxng
     chart: bjw-s/app-template
