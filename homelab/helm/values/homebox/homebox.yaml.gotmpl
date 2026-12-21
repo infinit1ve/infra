@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/library/common/values.schema.json
+
+controllers:
+  main:
+    strategy: Recreate
+    containers:
+      main:
+        image:
+          repository: ghcr.io/sysadminsmedia/homebox
+          tag: 0.27.1
+          digest: sha256:9d0b64776c694f018c0ca06faf52105a33ca376024f46bb58e6ab0e2b728bb61
+        env:
+          HBOX_LOG_LEVEL: info
+          HBOX_LOG_FORMAT: text
+          HBOX_WEB_MAX_UPLOAD_SIZE: 10
+          HBOX_OPTIONS_ALLOW_ANALYTICS: false
+          HBOX_AUTH_API_KEY_PEPPER: {{ .Values.services.k3s.homebox.key | quote }}
+          HBOX_DATABASE_DRIVER: postgres
+          HBOX_DATABASE_HOST:
+            valueFrom:
+              secretKeyRef:
+                name: homebox-db-app
+                key: host
+          HBOX_DATABASE_PORT:
+            valueFrom:
+              secretKeyRef:
+                name: homebox-db-app
+                key: port
+          HBOX_DATABASE_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: homebox-db-app
+                key: username
+          HBOX_DATABASE_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: homebox-db-app
+                key: password
+          HBOX_DATABASE_DATABASE:
+            valueFrom:
+              secretKeyRef:
+                name: homebox-db-app
+                key: dbname
+          HBOX_OIDC_ENABLED: true
+          HBOX_OIDC_ISSUER_URL: https://auth.{{ .Values.domain }}
+          HBOX_OIDC_CLIENT_ID: {{ .Values.services.k3s.homebox.oidc.id | quote }}
+          HBOX_OIDC_CLIENT_SECRET: {{ .Values.services.k3s.homebox.oidc.secret | quote }}
+          HBOX_OPTIONS_TRUST_PROXY: true
+          HBOX_OPTIONS_HOSTNAME: homebox.{{ .Values.domain }}
+          HBOX_OIDC_AUTO_REDIRECT: true
+          HBOX_OPTIONS_ALLOW_LOCAL_LOGIN: true
+          HBOX_OIDC_VERIFY_EMAIL: true
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              initialDelaySeconds: 10
+              periodSeconds: 30
+              timeoutSeconds: 5
+              failureThreshold: 5
+              httpGet:
+                path: /api/v1/status
+                port: 7745
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              initialDelaySeconds: 10
+              timeoutSeconds: 5
+              httpGet:
+                path: /api/v1/status
+                port: 7745
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 80
+        targetPort: 7745
+
+ingress:
+  main:
+    hosts:
+      - host: homebox.{{ .Values.domain }}
+        paths:
+          - path: /
+            pathType: Prefix
+            service:
+              identifier: main
+              port: http
+
+persistence:
+  data:
+    type: persistentVolumeClaim
+    storageClass: longhorn
+    accessMode: ReadWriteOnce
+    size: 5Gi
+    globalMounts:
+      - path: /data

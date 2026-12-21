@@ -1,0 +1,30 @@
+repositories:
+  - name: bedag
+    url: https://bedag.github.io/helm-charts/
+  - name: bjw-s
+    url: https://bjw-s-labs.github.io/helm-charts
+---
+environments:
+  default:
+    secrets:
+      - ../../../../secrets/secrets.yaml
+---
+releases:
+  - name: homebox
+    namespace: homebox
+    chart: bjw-s/app-template
+    version: 5.4.0
+    values:
+      - ./homebox.yaml.gotmpl
+  - name: homebox-db
+    installed: true
+    namespace: homebox
+    chart: bedag/raw
+    values:
+      - ./homebox-db.yaml
+  - name: s3-store
+    installed: true
+    namespace: homebox
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl

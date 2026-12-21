@@ -58,3 +58,4 @@ helmfiles:
   - ./values/redirects/helmfile.yaml
   - ./values/surefinance/helmfile.yaml
   - ./values/forgejo/helmfile.yaml
+  - ./values/homebox/helmfile.yaml
