@@ -1,9 +1,14 @@
-{ config, pkgs, darwin, lib, ... }:
+{ config, pkgs, darwin, lib, inputs, ... }:
 let
 
   homeDir = if darwin then "/Users/infinitive" else "/home/infinitive";
 
 in {
+
+  imports = [
+    inputs.zen-browser.homeModules.beta
+  ];
+
   home.username = "infinitive";
   home.homeDirectory = lib.mkForce (homeDir);
 
@@ -191,6 +196,20 @@ in {
 
     rofi = {
       enable = !darwin;
+    };
+
+    zen-browser = {
+      enable = true;
+      setAsDefaultBrowser = true;
+      profiles.default.presets = {
+        catppuccin = {
+          enable = false;
+          flavor = "Mocha";
+          accent = "Mauve";
+        };
+        betterfox.enable = true;
+        arkenfox.enable = true;
+      };
     };
   };
 }

@@ -4,10 +4,16 @@
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-  output   = "",
+  output   = "eDP-1",
   mode     = "preferred",
   position = "auto",
   scale    = "1.5",
+})
+hl.monitor({
+  output   = "",
+  mode     = "preferred",
+  position = "auto",
+  scale    = "auto",
 })
 
 
