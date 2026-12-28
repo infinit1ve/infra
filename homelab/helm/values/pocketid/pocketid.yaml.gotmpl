@@ -2,13 +2,19 @@
 
 controllers:
   main:
-    strategy: Recreate
+    strategy: RollingUpdate
+    replicas: 2
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+    serviceAccount:
+      identifier: pocketid
     containers:
       main:
         image:
           repository: ghcr.io/pocket-id/pocket-id
-          tag: v2.19.3
-          digest: sha256:189e03bb73bb86d7108fe81cbe2237c408cff2176b14cd7a39cc12a2ee8b2762
+          tag: v3.5.0
+          digest: sha256:020da8d8b8c851c068fde0aa57940dd4cf85570d0970288fe6b838870b54b72b
         env:
           APP_URL: "https://auth.{{ .Values.domain }}"
           TRUST_PROXY: true
@@ -22,13 +28,19 @@ controllers:
           UI_CONFIG_DISABLED: true
           ALLOW_USER_SIGNUPS: withToken
           ANALYTICS_DISABLED: true
+          SMTP_ENABLED: true
           SMTP_HOST: {{ .Values.services.email.host | quote }}
           SMTP_PORT: {{ .Values.services.email.port | quote }}
           SMTP_FROM: "auth@{{ .Values.services.email.domain }}"
           SMTP_USER: {{ .Values.services.email.user | quote }}
           SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
           SMTP_TLS: {{ .Values.services.email.tls | quote }}
-          EMAIL_VERIFICATION_ENABLED: true
+          EMAIL_VERIFICATION: required
+          HA_ENABLED: true
+          ENABLED_FEATURES: '[ "customClaims" ]'
+          HOME_PAGE_URL: /settings/apps
+          OTEL_METRICS_EXPORTER: prometheus
+          OTEL_EXPORTER_PROMETHEUS_HOST: 0.0.0.0
         probes:
           liveness:
             enabled: true
@@ -38,20 +50,18 @@ controllers:
               periodSeconds: 30
               timeoutSeconds: 5
               failureThreshold: 5
-              exec:
-                command:
-                  - /app/pocket-id
-                  - healthcheck
+              httpGet:
+                path: /livez
+                port: 1411
           readiness:
             enabled: true
             custom: true
             spec:
               initialDelaySeconds: 10
               timeoutSeconds: 5
-              exec:
-                command:
-                  - /app/pocket-id
-                  - healthcheck
+              httpGet:
+                path: /healthz
+                port: 1411
 
 service:
   main:
@@ -60,6 +70,21 @@ service:
       http:
         port: 80
         targetPort: 1411
+      metrics:
+        port: 9464
+        targetPort: 9464
+        protocol: HTTP
+
+serviceMonitor:
+  pocketid:
+    enabled: true
+    endpoints:
+      - port: metrics
+        scheme: http
+        path: /metrics
+        interval: 30s
+        scrapeTimeout: 10s
+
 
 ingress:
   main:
@@ -71,3 +96,7 @@ ingress:
             service:
               identifier: main
               port: http
+
+persistence:
+  ephemeral:
+    type: emptyDir

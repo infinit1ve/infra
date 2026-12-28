@@ -46,6 +46,8 @@ To begin installing nodes, boot them with the NixOS live installer and set a roo
 ```
 sudo passwd
 ```
+Look at available drives with `lsblk` and choose the drive you're going to install your OS to. Then change `homelab/disk-config.nix` accordingly. Keep in mind, that file is reused through all installs so either make sure the drives are named the same, or change the drive name between installs.
+
 Then run the following command for each node replacing the `<nodename>` with one of the nodenames you defined in `flake.nix`, and `<ip>` with the node's IP. Keep in mind, this config does **not** set a static IP, since it relies on that being set through the router.
 ```
 nixos-anywhere --flake .#<nodename> --generate-hardware-config nixos-generate-config ./hardware/<nodename>/hardware-configuration.nix --build-on remote root@<ip>

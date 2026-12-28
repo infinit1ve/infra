@@ -13,7 +13,7 @@ releases:
   - name: pocketid
     namespace: pocketid
     chart: bjw-s/app-template
-    version: 5.3.0
+    version: 5.5.2
     values:
       - ./pocketid.yaml.gotmpl
   - name: pocketid-db
@@ -21,3 +21,9 @@ releases:
     chart: bedag/raw
     values:
       - ./pocketid-db.yaml
+  - name: s3-store
+    installed: true
+    namespace: pocketid
+    chart: bedag/raw
+    values:
+      - ./barman.yaml.gotmpl

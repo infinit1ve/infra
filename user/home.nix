@@ -36,10 +36,12 @@ in {
     btop
     fastfetch
     kubectl
+    kubectl-cnpg
     kubernetes-helm
     fortune
     cowsay
     lolcat
+    rclone
     nerd-fonts.jetbrains-mono
   ];
 
@@ -142,6 +144,12 @@ in {
         zmodload zsh/zpty
         eval "$(direnv hook zsh)"
       '';
+    };
+
+    kubecolor = {
+      enable = true;
+      enableAlias = true;
+      enableZshIntegration = true;
     };
 
     direnv = {

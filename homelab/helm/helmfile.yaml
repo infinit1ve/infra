@@ -19,7 +19,7 @@ releases:
   - name: longhorn
     namespace: longhorn-system
     chart: longhorn/longhorn
-    version: 1.13.0
+    version: 1.13.1
     values:
       - ./values/longhorn/longhorn.yaml.gotmpl
   - name: backupjobs
@@ -28,20 +28,22 @@ releases:
     values:
       - ./values/longhorn/backupjobs.yaml
   - name: kube-prometheus-stack
-    installed: false
+    installed: false # Turn on prometheus monitoring on/off
     namespace: prometheus
     chart: prometheus-community/kube-prometheus-stack
-    version: 94.5.0
+    version: 96.11.1
     values:
       - ./values/kube-prometheus.yaml.gotmpl
   - name: my-descheduler
     namespace: descheduler
     chart: descheduler/descheduler
     version: 0.37.0
+    values:
+      - ./values/descheduler.yaml
   - name: searxng
     namespace: searxng
     chart: bjw-s/app-template
-    version: 5.3.0
+    version: 5.5.2
     values:
       - ./values/searxng.yaml.gotmpl
 ---
@@ -56,3 +58,4 @@ helmfiles:
   - ./values/redirects/helmfile.yaml
   - ./values/surefinance/helmfile.yaml
   - ./values/forgejo/helmfile.yaml
+  - ./values/homebox/helmfile.yaml

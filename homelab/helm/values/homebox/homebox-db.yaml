@@ -1,0 +1,32 @@
+resources:
+- apiVersion: postgresql.cnpg.io/v1
+  kind: Cluster
+  metadata:
+    name: homebox-db
+  spec:
+    imageName: ghcr.io/cloudnative-pg/postgresql:17@sha256:70664ebcfa1100361b5bdc28bbf06fdbe08db2dc4ad7bd14de33c5e05fe8ea8e
+    instances: 3
+    postgresql:
+      synchronous:
+        method: any
+        number: 1
+    plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: s3-store
+    storage:
+      size: 2Gi
+      storageClass: "local-path"
+- apiVersion: postgresql.cnpg.io/v1
+  kind: ScheduledBackup
+  metadata:
+    name: homebox-db-backup
+  spec:
+    method: plugin
+    pluginConfiguration:
+      name: barman-cloud.cloudnative-pg.io
+    schedule: "0 0 2 * * *"
+    backupOwnerReference: self
+    cluster:
+      name: homebox-db

@@ -1,0 +1,49 @@
+deschedulerPolicy:
+  metricsProviders:
+  - source: KubernetesMetrics
+  profiles:
+  - name: default
+    pluginConfig:
+      - name: LowNodeUtilization
+        args:
+          thresholds:
+            cpu: 30
+            memory: 50
+            pods: 30
+          targetThresholds:
+            cpu: 50
+            memory: 50
+            pods: 50
+          metricsUtilization:
+            source: KubernetesMetrics
+      - name: DefaultEvictor
+        args:
+          podProtections:
+            defaultDisabled:
+            - "PodsWithLocalStorage"
+            extraEnabled:
+            - "PodsWithPVC"
+      - name: RemoveDuplicates
+      - name: RemovePodsHavingTooManyRestarts
+        args:
+          podRestartThreshold: 100
+          includingInitContainers: true
+      - name: RemovePodsViolatingNodeAffinity
+        args:
+          nodeAffinityType:
+            - requiredDuringSchedulingIgnoredDuringExecution
+      - name: RemovePodsViolatingNodeTaints
+      - name: RemovePodsViolatingInterPodAntiAffinity
+      - name: RemovePodsViolatingTopologySpreadConstraint
+    plugins:
+      balance:
+        enabled:
+          - RemoveDuplicates
+          - RemovePodsViolatingTopologySpreadConstraint
+          - LowNodeUtilization
+      deschedule:
+        enabled:
+          - RemovePodsHavingTooManyRestarts
+          - RemovePodsViolatingNodeTaints
+          - RemovePodsViolatingNodeAffinity
+          - RemovePodsViolatingInterPodAntiAffinity

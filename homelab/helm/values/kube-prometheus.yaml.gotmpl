@@ -4,3 +4,32 @@ grafana:
     ingressClassName: traefik
     hosts:
       - grafana.{{ .Values.domain }}
+  persistence:
+    enabled: true
+    type: sts
+    storageClassName: "longhorn"
+    accessModes:
+      - ReadWriteOnce
+    size: 3Gi
+    finalizers:
+      - kubernetes.io/pvc-protection
+  adminUser: {{ .Values.services.k3s.grafana.user | quote }}
+  adminPassword: {{ .Values.services.k3s.grafana.password | quote }}
+
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    resources:
+      requests:
+        memory: 1Gi
+      limits:
+        memory: 1Gi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: longhorn
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
+    serviceMonitorSelectorNilUsesHelmValues: false

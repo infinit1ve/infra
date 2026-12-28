@@ -7,8 +7,8 @@ controllers:
       main:
         image:
           repository: ghost
-          tag: 6.81.0
-          digest: sha256:f28d0e4365f3d3e8993b641f04f01e36e32c454defba15dcda8a530e24f6570d
+          tag: 6.85.1
+          digest: sha256:ed828750b117c82aa6d35fcb65e8581df2ac68a1820bc4cd10a0d81df1449295
         dependsOn: "db"
         env:
           database__client: mysql
@@ -97,8 +97,8 @@ controllers:
       cloudflared:
         image:
           repository: cloudflare/cloudflared
-          tag: 2026.12.0
-          digest: sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+          tag: 2026.12.2
+          digest: sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
         dependsOn: main
         command: cloudflared
         args:

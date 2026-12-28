@@ -5,9 +5,9 @@ resources:
     name: weekly-backup
     namespace: longhorn-system
   spec:
-    cron: "0 4 * * 0"    # Every Sunday at 4 AM
+    cron: "0 3 * * *"
     task: "backup"
     groups:
       - default
-    retain: 8             # Keep 8 weeks of backups
+    retain: 14
     concurrency: 1
