@@ -10,6 +10,7 @@
     zed-editor
     feishin
     prismlauncher
+    moonlight-qt
 
     tailscale
     openssh
