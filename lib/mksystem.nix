@@ -41,18 +41,12 @@ if !nodeBootstrap then
 systemFunc {
   inherit system;
   modules = [
-    {
-      nixpkgs = {
-        config.allowUnfree = true;
-      };
-    }
-  ] ++ [
     machineConf
     home-manager.home-manager {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.users.infinitive = import ../user/home.nix;
-      home-manager.extraSpecialArgs = { inherit darwin; };
+      home-manager.extraSpecialArgs = { inherit darwin inputs; };
       home-manager.backupFileExtension = "hmbak";
     }
   ];

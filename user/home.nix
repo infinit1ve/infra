@@ -1,9 +1,14 @@
-{ config, pkgs, darwin, lib, ... }:
+{ config, pkgs, darwin, lib, inputs, ... }:
 let
 
   homeDir = if darwin then "/Users/infinitive" else "/home/infinitive";
 
 in {
+
+  imports = [
+    inputs.zen-browser.homeModules.beta
+  ];
+
   home.username = "infinitive";
   home.homeDirectory = lib.mkForce (homeDir);
 
@@ -44,6 +49,34 @@ in {
     ".config/linearmouse/linearmouse.json" = {
       enable = darwin;
       source = ./dotfiles/linearmouse.json;
+    };
+    ".config/hypr/hyprland.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/hyprland.lua;
+    };
+    ".config/hypr/animations.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/animations.lua;
+    };
+    ".config/hypr/input.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/input.lua;
+    };
+    ".config/hypr/keybinds.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/keybinds.lua;
+    };
+    ".config/hypr/look.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/look.lua;
+    };
+    ".config/hypr/vars.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/vars.lua;
+    };
+    ".config/hypr/windows.lua" = {
+      enable = !darwin;
+      source = ./dotfiles/hypr/windows.lua;
     };
   };
 
@@ -164,6 +197,26 @@ in {
           ControlPath = "~/.ssh/sockets/%r@%h:%p";
           ControlPersist = "10m";
         };
+      };
+    };
+
+    gh.enable = true;
+
+    rofi = {
+      enable = !darwin;
+    };
+
+    zen-browser = {
+      enable = true;
+      setAsDefaultBrowser = true;
+      profiles.default.presets = {
+        catppuccin = {
+          enable = false;
+          flavor = "Mocha";
+          accent = "Mauve";
+        };
+        betterfox.enable = true;
+        arkenfox.enable = true;
       };
     };
   };

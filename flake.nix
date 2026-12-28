@@ -25,6 +25,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
   };
 
   outputs = { nixpkgs, disko, colmena, sops-nix, flake-utils, home-manager, ... }@ inputs :
@@ -45,9 +52,18 @@
     {
       # Install the server nodes using nixos-anywhere
       # nixos-anywhere --flake .#<nodename> --generate-hardware-config nixos-generate-config ./hardware/<nodename>/hardware-configuration.nix --build-on remote <hostname>
-      nixosConfigurations = mkSystem nodes {
-        system = "x86_64-linux";
-      };
+
+      nixosConfigurations =
+        nixpkgs.lib.genAttrs nodes (name:
+          mkSystem name {
+            system = "x86_64-linux";
+          }
+        ) //
+        {
+          air = mkSystem "air" {
+            system = "x86_64-linux";
+          };
+        };
 
       # Colmena hive configuration to manage the servers after install
       colmenaHive = mkSystem nodes {
