@@ -11,6 +11,6 @@ releases:
   - name: navidrome
     namespace: navidrome
     chart: bjw-s/app-template
-    version: 5.4.0
+    version: 5.5.1
     values:
       - ./navidrome.yaml.gotmpl
