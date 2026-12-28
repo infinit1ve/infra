@@ -13,7 +13,7 @@ releases:
   - name: sure
     namespace: sure-finance
     chart: bjw-s/app-template
-    version: 5.4.0
+    version: 5.5.1
     values:
       - ./sure.yaml.gotmpl
   - name: sure-db
