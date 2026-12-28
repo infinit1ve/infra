@@ -13,7 +13,7 @@ releases:
   - name: forgejo
     namespace: forgejo
     chart: bjw-s/app-template
-    version: 5.5.1
+    version: 5.5.2
     values:
       - ./forgejo.yaml.gotmpl
   - name: forgejo-db
