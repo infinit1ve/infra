@@ -13,7 +13,7 @@ releases:
   - name: paperless
     namespace: paperless
     chart: bjw-s/app-template
-    version: 5.5.1
+    version: 5.5.2
     values:
       - ./paperless.yaml.gotmpl
   - name: paperless-db
