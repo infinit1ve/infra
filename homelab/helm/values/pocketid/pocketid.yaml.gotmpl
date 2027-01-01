@@ -18,7 +18,11 @@ controllers:
         env:
           APP_URL: "https://auth.{{ .Values.domain }}"
           TRUST_PROXY: true
-          ENCRYPTION_KEY: {{ .Values.services.k3s.pocketid | quote }}
+          ENCRYPTION_KEY:
+            valueFrom:
+              secretKeyRef:
+                name: pocketid-main
+                key: encryptionKey
           DB_CONNECTION_STRING:
             valueFrom:
               secretKeyRef:
@@ -29,12 +33,32 @@ controllers:
           ALLOW_USER_SIGNUPS: withToken
           ANALYTICS_DISABLED: true
           SMTP_ENABLED: true
-          SMTP_HOST: {{ .Values.services.email.host | quote }}
-          SMTP_PORT: {{ .Values.services.email.port | quote }}
-          SMTP_FROM: "auth@{{ .Values.services.email.domain }}"
-          SMTP_USER: {{ .Values.services.email.user | quote }}
-          SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
-          SMTP_TLS: {{ .Values.services.email.tls | quote }}
+          SMTP_HOST:
+            valueFrom:
+              secretKeyRef:
+                name: pocketid-smtp
+                key: host
+          SMTP_PORT:
+            valueFrom:
+              secretKeyRef:
+                name: pocketid-smtp
+                key: port
+          SMTP_FROM:
+            valueFrom:
+              secretKeyRef:
+                name: pocketid-smtp
+                key: from
+          SMTP_USER:
+            valueFrom:
+              secretKeyRef:
+                name: pocketid-smtp
+                key: user
+          SMTP_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: pocketid-smtp
+                key: password
+          SMTP_TLS: tls
           EMAIL_VERIFICATION: required
           HA_ENABLED: true
           ENABLED_FEATURES: '[ "customClaims" ]'
@@ -62,6 +86,30 @@ controllers:
               httpGet:
                 path: /healthz
                 port: 1411
+
+secrets:
+  main:
+    stringData:
+      encryptionKey:
+        value: "{{ .Values.services.k3s.pocketid }}"
+        preferExistingSecret: true
+  smtp:
+    stringData:
+      host:
+        value: "{{ .Values.services.email.host }}"
+        preferExistingSecret: true
+      port:
+        value: "{{ .Values.services.email.port }}"
+        preferExistingSecret: true
+      user:
+        value: "{{ .Values.services.email.user }}"
+        preferExistingSecret: true
+      password:
+        value: "{{ .Values.services.email.password }}"
+        preferExistingSecret: true
+      from:
+        value: "auth@{{ .Values.services.email.domain }}"
+        preferExistingSecret: true
 
 service:
   main:

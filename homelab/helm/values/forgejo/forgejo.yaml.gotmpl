@@ -11,7 +11,11 @@ controllers:
           digest: sha256:cc87192575a363d76959d00d45a59d6412e965b48f06d43dca326fbbfaa0a8c5
         env:
           FORGEJO__database__DB_TYPE: postgres
-          FORGEJO__database__HOST: forgejo-db-rw:5432
+          FORGEJO__database__HOST:
+            valueFrom:
+              secretKeyRef:
+                name: forgejo-db-app
+                key: host
           FORGEJO__database__NAME:
             valueFrom:
               secretKeyRef:

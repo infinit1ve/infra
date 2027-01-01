@@ -10,7 +10,11 @@ controllers:
           tag: 0.7.7-alpha.9
           digest: sha256:6fcac5bd781ffcbeaa0dfd6cac6d9e3cf0fd75205ca968d14a3eaa33f4284b9a
         env:
-          SECRET_KEY_BASE: {{ .Values.services.k3s.sure.key | quote }}
+          SECRET_KEY_BASE:
+            valueFrom:
+              secretKeyRef:
+                name: sure-main
+                key: secretKey
           DB_HOST:
             secretKeyRef:
               name: "sure-db-app"
@@ -31,18 +35,46 @@ controllers:
             secretKeyRef:
               name: "sure-db-app"
               key: "password"
-          SMTP_ADDRESS: {{ .Values.services.email.host | quote }}
-          SMTP_PORT: {{ .Values.services.email.port | quote }}
-          EMAIL_SENDER: "sure@{{ .Values.services.email.domain }}"
-          SMTP_USERNAME: {{ .Values.services.email.user | quote }}
-          SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
+          SMTP_ADDRESS:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: host
+          SMTP_PORT:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: port
+          EMAIL_SENDER:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: from
+          SMTP_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: user
+          SMTP_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: password
           SMTP_TLS_ENABLED: "true"
           APP_DOMAIN: sure.{{ .Values.domain }}
           REDIS_URL: redis://localhost:6379/1
           SELF_HOSTED: "true"
           OIDC_ISSUER: https://auth.{{ .Values.domain }}
-          OIDC_CLIENT_ID: {{ .Values.services.k3s.sure.oidc.id | quote }}
-          OIDC_CLIENT_SECRET: {{ .Values.services.k3s.sure.oidc.secret | quote }}
+          OIDC_CLIENT_ID:
+            valueFrom:
+              secretKeyRef:
+                name: sure-main
+                key: oidcId
+          OIDC_CLIENT_SECRET:
+            valueFrom:
+              secretKeyRef:
+                name: sure-main
+                key: oidcSecret
           OIDC_REDIRECT_URI: https://sure.{{ .Values.domain }}/auth/openid_connect/callback
           OIDC_BUTTON_LABEL: "Sign in with PocketID"
           AUTH_JIT_MODE: create_and_link
@@ -77,7 +109,11 @@ controllers:
           - "exec"
           - "sidekiq"
         env:
-          SECRET_KEY_BASE: {{ .Values.services.k3s.sure.key | quote }}
+          SECRET_KEY_BASE:
+            valueFrom:
+              secretKeyRef:
+                name: sure-main
+                key: secretKey
           DB_HOST:
             secretKeyRef:
               name: "sure-db-app"
@@ -98,11 +134,31 @@ controllers:
             secretKeyRef:
               name: "sure-db-app"
               key: "password"
-          SMTP_ADDRESS: {{ .Values.services.email.host | quote }}
-          SMTP_PORT: {{ .Values.services.email.port | quote }}
-          EMAIL_SENDER: "sure@{{ .Values.services.email.domain }}"
-          SMTP_USERNAME: {{ .Values.services.email.user | quote }}
-          SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
+          SMTP_ADDRESS:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: host
+          SMTP_PORT:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: port
+          EMAIL_SENDER:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: from
+          SMTP_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: user
+          SMTP_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: sure-smtp
+                key: password
           SMTP_TLS_ENABLED: "true"
           APP_DOMAIN: sure.{{ .Values.domain }}
           REDIS_URL: redis://localhost:6379/1
@@ -112,6 +168,36 @@ controllers:
           repository: docker.io/valkey/valkey
           tag: 9-alpine
           digest: sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+
+secrets:
+  main:
+    stringData:
+      secretKey:
+        value: "{{ .Values.services.k3s.sure.key }}"
+        preferExistingSecret: true
+      oidcId:
+        value: "{{ .Values.services.k3s.sure.oidc.id }}"
+        preferExistingSecret: true
+      oidcSecret:
+        value: "{{ .Values.services.k3s.sure.oidc.secret }}"
+        preferExistingSecret: true
+  smtp:
+    stringData:
+      host:
+        value: "{{ .Values.services.email.host }}"
+        preferExistingSecret: true
+      port:
+        value: "{{ .Values.services.email.port }}"
+        preferExistingSecret: true
+      user:
+        value: "{{ .Values.services.email.user }}"
+        preferExistingSecret: true
+      password:
+        value: "{{ .Values.services.email.password }}"
+        preferExistingSecret: true
+      from:
+        value: "sure@{{ .Values.services.email.domain }}"
+        preferExistingSecret: true
 
 service:
   main:

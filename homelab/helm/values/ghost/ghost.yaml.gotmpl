@@ -13,18 +13,46 @@ controllers:
         env:
           database__client: mysql
           database__connection__host: 127.0.0.1
-          database__connection__user: {{ .Values.services.k3s.ghost.db.user | quote }}
-          database__connection__password: {{ .Values.services.k3s.ghost.db.password | quote }}
+          database__connection__user:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-main
+                key: dbUser
+          database__connection__password:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-main
+                key: dbPass
           database__connection__database: ghost
           url: "https://infinitive.cc/blog"
           admin__url: "https://blog.{{ .Values.domain }}/blog"
           mail__transport: SMTP
-          mail__options__host: {{ .Values.services.email.host | quote }}
-          mail__options__port: {{ .Values.services.email.port | quote }}
+          mail__options__host:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-smtp
+                key: host
+          mail__options__port:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-smtp
+                key: port
           mail__options__secure: true
-          mail__options__auth__user: {{ .Values.services.email.user | quote }}
-          mail__options__auth__pass: {{ .Values.services.email.password | quote }}
-          mail__from: "noreply@{{ .Values.services.email.domain }}"
+          mail__options__auth__user:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-smtp
+                key: user
+          mail__options__auth__pass:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-smtp
+                key: password
+          mail__from:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-smtp
+                key: from
         probes:
           startup:
             enabled: true
@@ -76,7 +104,11 @@ controllers:
           repository: mysql
           tag: 8.4
         env:
-          MYSQL_ROOT_PASSWORD: {{ .Values.services.k3s.ghost.db.password | quote }}
+          MYSQL_ROOT_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-main
+                key: dbPass
         probes:
           readiness:
             enabled: true
@@ -103,10 +135,45 @@ controllers:
         command: cloudflared
         args:
           - tunnel
-          - --no-autoupdate
           - run
-          - --token
-          - "{{ .Values.services.k3s.ghost.cloudflared }}"
+        env:
+          TUNNEL_TOKEN:
+            valueFrom:
+              secretKeyRef:
+                name: ghost-cloudflared
+                key: tunnel
+
+secrets:
+  main:
+    stringData:
+      dbUser:
+        value: "{{ .Values.services.k3s.ghost.db.user }}"
+        preferExistingSecret: true
+      dbPass:
+        value: "{{ .Values.services.k3s.ghost.db.password }}"
+        preferExistingSecret: true
+  cloudflared:
+    stringData:
+      tunnel:
+        value: "{{ .Values.services.k3s.ghost.cloudflared }}"
+        preferExistingSecret: true
+  smtp:
+    stringData:
+      host:
+        value: "{{ .Values.services.email.host }}"
+        preferExistingSecret: true
+      port:
+        value: "{{ .Values.services.email.port }}"
+        preferExistingSecret: true
+      user:
+        value: "{{ .Values.services.email.user }}"
+        preferExistingSecret: true
+      password:
+        value: "{{ .Values.services.email.password }}"
+        preferExistingSecret: true
+      from:
+        value: "noreply@{{ .Values.services.email.domain }}"
+        preferExistingSecret: true
 
 service:
   main:

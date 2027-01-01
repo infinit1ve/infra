@@ -41,7 +41,11 @@ controllers:
               secretKeyRef:
                 name: paperless-db-app
                 key: password
-          PAPERLESS_SECRET_KEY: {{ .Values.services.k3s.paperless.key | quote }}
+          PAPERLESS_SECRET_KEY:
+            valueFrom:
+              secretKeyRef:
+                name: paperless
+                key: paperlessKey
           PAPERLESS_TIME_ZONE: Europe/Berlin
           PAPERLESS_OCR_LANGUAGES: eng deu ukr
           PAPERLESS_URL: "https://paperless.{{ .Values.domain }}"
@@ -51,7 +55,11 @@ controllers:
           PAPERLESS_DATA_DIR: /pdata
           PAPERLESS_MEDIA_ROOT: /media
           PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
-          PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"SCOPE":["openid","profile","email", "groups"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"pocket-id","name":"Pocket ID","client_id": {{ .Values.services.k3s.paperless.oidc.id | quote }},"secret":{{ .Values.services.k3s.paperless.oidc.secret | quote }},"settings":{"server_url":"https://auth.{{ .Values.domain }}"}}]}}'
+          PAPERLESS_SOCIALACCOUNT_PROVIDERS:
+            valueFrom:
+              secretKeyRef:
+                name: paperless
+                key: paperlessSocialAccounts
           PAPERLESS_SOCIAL_AUTO_SIGNUP: true
           PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: paperless_admin
           PAPERLESS_DISABLE_REGULAR_LOGIN: true
@@ -113,6 +121,16 @@ controllers:
           repository: docker.io/apache/tika
           tag: 3.4.0.0
           digest: sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf
+
+secrets:
+  main:
+    stringData:
+      paperlessKey:
+        value: "{{ .Values.services.k3s.paperless.key }}"
+        preferExistingSecret: true
+      paperlessSocialAccounts:
+        value: '{"openid_connect":{"SCOPE":["openid","profile","email", "groups"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"pocket-id","name":"Pocket ID","client_id": {{ .Values.services.k3s.paperless.oidc.id | quote }},"secret":{{ .Values.services.k3s.paperless.oidc.secret | quote }},"settings":{"server_url":"https://auth.{{ .Values.domain }}"}}]}}'
+        preferExistingSecret: true
 
 service:
   main:

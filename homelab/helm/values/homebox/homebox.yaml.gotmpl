@@ -14,7 +14,11 @@ controllers:
           HBOX_LOG_FORMAT: text
           HBOX_WEB_MAX_UPLOAD_SIZE: 10
           HBOX_OPTIONS_ALLOW_ANALYTICS: false
-          HBOX_AUTH_API_KEY_PEPPER: {{ .Values.services.k3s.homebox.key | quote }}
+          HBOX_AUTH_API_KEY_PEPPER:
+            valueFrom:
+              secretKeyRef:
+                name: homebox
+                key: hboxApiKey
           HBOX_DATABASE_DRIVER: postgres
           HBOX_DATABASE_HOST:
             valueFrom:
@@ -43,8 +47,16 @@ controllers:
                 key: dbname
           HBOX_OIDC_ENABLED: true
           HBOX_OIDC_ISSUER_URL: https://auth.{{ .Values.domain }}
-          HBOX_OIDC_CLIENT_ID: {{ .Values.services.k3s.homebox.oidc.id | quote }}
-          HBOX_OIDC_CLIENT_SECRET: {{ .Values.services.k3s.homebox.oidc.secret | quote }}
+          HBOX_OIDC_CLIENT_ID:
+            valueFrom:
+              secretKeyRef:
+                name: homebox
+                key: oidcId
+          HBOX_OIDC_CLIENT_SECRET:
+            valueFrom:
+              secretKeyRef:
+                name: homebox
+                key: oidcSecret
           HBOX_OPTIONS_TRUST_PROXY: true
           HBOX_OPTIONS_HOSTNAME: homebox.{{ .Values.domain }}
           HBOX_OIDC_AUTO_REDIRECT: true
@@ -71,6 +83,19 @@ controllers:
               httpGet:
                 path: /api/v1/status
                 port: 7745
+
+secrets:
+  main:
+    stringData:
+      hboxApiKey:
+        value: "{{ .Values.services.k3s.homebox.key }}"
+        preferExistingSecret: true
+      oidcId:
+        value: "{{ .Values.services.k3s.homebox.oidc.id }}"
+        preferExistingSecret: true
+      oidcSecret:
+        value: "{{ .Values.services.k3s.homebox.oidc.secret }}"
+        preferExistingSecret: true
 
 service:
   main:

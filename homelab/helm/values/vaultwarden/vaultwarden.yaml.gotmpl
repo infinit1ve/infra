@@ -17,18 +17,46 @@ controllers:
                 name: vaultwarden-db-app
                 key: uri
           PUSH_ENABLED: true
-          PUSH_INSTALLATION_ID: {{ .Values.services.k3s.vaultwarden.instance.id | quote }}
-          PUSH_INSTALLATION_KEY: {{ .Values.services.k3s.vaultwarden.instance.key | quote }}
+          PUSH_INSTALLATION_ID:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-main
+                key: instanceId
+          PUSH_INSTALLATION_KEY:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-main
+                key: instanceKey
           PUSH_RELAY_URI: https://api.bitwarden.eu
           PUSH_IDENTITY_URI: https://identity.bitwarden.eu
           DOMAIN: "https://vaultwarden.{{ .Values.domain }}"
           SENDS_ALLOWED: false
           SIGNUPS_VERIFY: true
-          SMTP_HOST: {{ .Values.services.email.host | quote }}
-          SMTP_FROM: "vaultwarden@{{ .Values.services.email.domain }}"
-          SMTP_USERNAME: {{ .Values.services.email.user | quote }}
-          SMTP_PASSWORD: {{ .Values.services.email.password | quote }}
-          SMTP_PORT: {{ .Values.services.email.port | quote }}
+          SMTP_HOST:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-smtp
+                key: host
+          SMTP_FROM:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-smtp
+                key: from
+          SMTP_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-smtp
+                key: user
+          SMTP_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-smtp
+                key: password
+          SMTP_PORT:
+            valueFrom:
+              secretKeyRef:
+                name: vaultwarden-smtp
+                key: port
           SMTP_SECURITY: force_tls
         probes:
           liveness:
@@ -61,53 +89,109 @@ controllers:
           ENCRYPTION_PASSWORD:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: encryption_password
           SOURCE_ACCOUNT:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: source_account
           SOURCE_PASSWORD:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: source_password
           SOURCE_CLIENT_ID:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: source_id
           SOURCE_CLIENT_SECRET:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: source_secret
           SOURCE_SERVER: https://vault.bitwarden.eu
           DEST_ACCOUNT:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: dest_account
           DEST_PASSWORD:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: dest_password
           DEST_CLIENT_ID:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: dest_id
           DEST_CLIENT_SECRET:
             valueFrom:
               secretKeyRef:
-                name: bw-portal-secret
+                name: vaultwarden-bw-portal
                 key: dest_secret
           DEST_SERVER: "https://vaultwarden.{{ .Values.domain }}"
           ENABLE_PRUNING: true
           RETENTION_DAYS: 30
           MIN_FILES: 15
+
+secrets:
+  main:
+    stringData:
+      instanceId:
+        value: "{{ .Values.services.k3s.vaultwarden.instance.id }}"
+        preferExistingSecret: true
+      instanceKey:
+        value: "{{ .Values.services.k3s.vaultwarden.instance.key }}"
+        preferExistingSecret: true
+  smtp:
+    stringData:
+      host:
+        value: "{{ .Values.services.email.host }}"
+        preferExistingSecret: true
+      port:
+        value: "{{ .Values.services.email.port }}"
+        preferExistingSecret: true
+      user:
+        value: "{{ .Values.services.email.user }}"
+        preferExistingSecret: true
+      password:
+        value: "{{ .Values.services.email.password }}"
+        preferExistingSecret: true
+      from:
+        value: "vaultwarden@{{ .Values.services.email.domain }}"
+        preferExistingSecret: true
+  bw-portal:
+    stringData:
+      encryption_password:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.encryption }}"
+        preferExistingSecret: true
+      source_account:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.source.account }}"
+        preferExistingSecret: true
+      source_password:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.source.password }}"
+        preferExistingSecret: true
+      source_id:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.source.id }}"
+        preferExistingSecret: true
+      source_secret:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.source.secret }}"
+        preferExistingSecret: true
+      dest_account:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.destination.account }}"
+        preferExistingSecret: true
+      dest_password:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.destination.password }}"
+        preferExistingSecret: true
+      dest_id:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.destination.id }}"
+        preferExistingSecret: true
+      dest_secret:
+        value: "{{ .Values.services.k3s.vaultwarden.portal.destination.secret }}"
+        preferExistingSecret: true
 
 service:
   main:

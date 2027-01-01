@@ -22,14 +22,6 @@ releases:
     chart: bedag/raw
     values:
       - ./vaultwarden-db.yaml
-  - name: bw-portal-secret
-    installed: true
-    namespace: vaultwarden
-    chart: bedag/raw
-    secrets:
-      - ./secrets.yaml
-    values:
-      - ./vaultwarden-secret.yaml
   - name: s3-store
     installed: true
     namespace: vaultwarden
