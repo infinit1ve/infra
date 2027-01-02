@@ -46,6 +46,11 @@ releases:
     version: 5.5.2
     values:
       - ./values/searxng.yaml.gotmpl
+  - name: mcp-access
+    namespace: mcp
+    chart: bedag/raw
+    values:
+      - ./values/serviceaccount.yaml
 ---
 helmfiles:
   - ./values/cert-manager/helmfile.yaml
