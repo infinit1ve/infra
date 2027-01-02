@@ -50,6 +50,7 @@ in {
       enable = darwin;
       source = ./dotfiles/linearmouse.json;
     };
+    # ---- Hyprland ----
     ".config/hypr/hyprland.lua" = {
       enable = !darwin;
       source = ./dotfiles/hypr/hyprland.lua;
